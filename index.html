@@ -133,7 +133,7 @@ details[open]>summary .chev{transform:rotate(180deg)}
 #sitBtn.show{display:flex}
 #memoryBtn{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(160px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));pointer-events:auto;min-height:50px;padding:10px 22px;border-radius:999px;background:linear-gradient(135deg,#571f36,#8c2b4e);color:#ffe3ec;font-weight:700;font-size:14.5px;box-shadow:0 12px 28px rgba(40,8,26,.5);display:none;animation:floaty 1.8s ease-in-out infinite;white-space:nowrap;max-width:92vw;border:1px solid rgba(201,162,75,.7)}
 @keyframes floaty{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-5px)}}
-#toast{position:fixed;left:50%;top:calc(122px + env(safe-area-inset-top,0px));transform:translateX(-50%) translateY(-8px);background:rgba(87,31,54,.94);color:#ffe9f0;padding:10px 20px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;transition:opacity .35s,transform .35s;pointer-events:none;max-width:92vw;text-align:center;line-height:1.4;backdrop-filter:blur(6px);z-index:72;box-shadow:0 14px 34px rgba(40,8,26,.4)}
+#toast{position:fixed;left:50%;top:calc(122px + env(safe-area-inset-top,0px));transform:translateX(-50%) translateY(-8px);background:rgba(87,31,54,.92);color:#ffe9f0;padding:8px 16px;border-radius:16px;font-size:13.5px;font-weight:600;opacity:0;transition:opacity .35s,transform .35s;pointer-events:none;width:max-content;max-width:min(88vw,520px);text-align:center;line-height:1.35;backdrop-filter:blur(6px);z-index:72;box-shadow:0 12px 28px rgba(40,8,26,.38);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 #chatBubbles{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(215px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;width:min(92vw,460px)}
 .bubble{background:rgba(255,251,248,.96);color:#571f36;border:1px solid rgba(201,162,75,.7);border-radius:18px;padding:9px 16px;font-size:14.5px;font-weight:600;box-shadow:0 10px 26px rgba(20,4,14,.35);animation:pop .3s cubic-bezier(.2,1.4,.4,1);max-width:100%;text-align:center;line-height:1.4}
@@ -343,9 +343,9 @@ body.rotated .heroFrame img{height:min(260px,52dvw)}
 body.rotated #reactPop{max-height:calc(100dvw - 160px);width:min(330px,calc(100dvh - 24px))}
 body.rotated #chatPop,body.rotated #menuPop{max-height:calc(100dvw - 66px);width:min(340px,calc(100dvh - 24px))}
 body.rotated .plate{max-width:36dvh}
-body.rotated #objective{max-width:56dvh}
-body.rotated #toast{max-width:92dvh}
-body.rotated #chatBubbles{width:min(92dvh,460px)}
+body.rotated #objective{max-width:46dvh}
+body.rotated #toast{max-width:min(88dvh,520px)}
+body.rotated #chatBubbles{width:min(52dvh,360px)}
 body.rotated #memoryBtn,body.rotated #contextBtn{max-width:92dvh}
 body.rotated #builderSheet h1{font-size:clamp(44px,9dvh,68px)}
 body.rotated .sheet h1{font-size:clamp(36px,8dvh,50px)}
@@ -368,27 +368,39 @@ body.landscape-ui #shareLinkText{font-size:11px}
 /* ===== landscape phones: compact gameplay HUD ===== */
 /* applied by JS: real landscape phone, or CSS-rotated portrait phone */
   body.landscape-ui .topBar{padding:calc(6px + env(safe-area-inset-top,0px)) 10px 0}
-  body.landscape-ui .plate{padding:5px 11px;border-radius:13px;max-width:36vw}
-  body.landscape-ui #hudNames{font-size:15.5px}
-  body.landscape-ui #presence{font-size:10px;margin-top:0}
-  body.landscape-ui .topBtns{gap:5px}
-  body.landscape-ui .iconBtn{width:38px;height:38px}
-  body.landscape-ui .iconBtn svg{width:19px;height:19px}
-  body.landscape-ui #heartCount{top:calc(56px + env(safe-area-inset-top,0px));left:10px;font-size:11.5px;padding:4px 10px}
-  body.landscape-ui #backToBuilderHud{top:calc(90px + env(safe-area-inset-top,0px));left:10px;min-height:38px;padding:7px 12px;font-size:12.5px}
-  body.landscape-ui #objective{top:calc(56px + env(safe-area-inset-top,0px));font-size:11.5px;padding:4px 13px;max-width:56vw}
-  body.landscape-ui #toast{top:calc(88px + env(safe-area-inset-top,0px));font-size:13px;padding:8px 16px}
-  body.landscape-ui #joyBase{width:98px;height:98px;left:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  body.landscape-ui #joyKnob{width:48px;height:48px;margin:-24px 0 0 -24px;font-size:18px}
-  body.landscape-ui .actions{right:12px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));gap:7px}
-  body.landscape-ui .actBtn{min-height:44px;min-width:62px;font-size:11.5px;border-radius:14px;padding:6px 9px}
-  body.landscape-ui .actBtn .ico{font-size:17px}
-  body.landscape-ui #dressBtn{min-width:76px}
-  body.landscape-ui #jumpBtn{width:56px;height:56px;min-height:56px;min-width:56px}
-  body.landscape-ui #memoryBtn{bottom:calc(118px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));min-height:44px;font-size:13px;padding:8px 18px}
-  body.landscape-ui #contextBtn{bottom:calc(72px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));min-height:42px;font-size:13px;padding:8px 18px}
-  body.landscape-ui #chatBubbles{bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-  body.landscape-ui .bubble{font-size:13px;padding:7px 13px}
+  body.landscape-ui .plate{padding:4px 10px;border-radius:12px;max-width:30vw}
+  body.landscape-ui #hudNames{font-size:13.5px}
+  body.landscape-ui #presence{font-size:9.5px;margin-top:0}
+  body.landscape-ui #presence .dot{width:6px;height:6px}
+  body.landscape-ui .topBtns{gap:4px}
+  body.landscape-ui .iconBtn{width:34px;height:34px}
+  body.landscape-ui .iconBtn svg{width:17px;height:17px}
+  body.landscape-ui #heartCount{top:calc(48px + env(safe-area-inset-top,0px));left:10px;font-size:11px;padding:3px 9px}
+  body.landscape-ui #backToBuilderHud{top:calc(78px + env(safe-area-inset-top,0px));left:10px;min-height:34px;padding:6px 11px;font-size:12px}
+  body.landscape-ui #objective{top:calc(48px + env(safe-area-inset-top,0px));font-size:10.5px;padding:3px 11px;max-width:46vw}
+  body.landscape-ui #toast{top:calc(76px + env(safe-area-inset-top,0px));font-size:12px;padding:6px 13px;border-radius:13px;max-width:min(58vw,440px)}
+  body.landscape-ui #joyBase{width:84px;height:84px;left:12px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  body.landscape-ui #joyKnob{width:40px;height:40px;margin:-20px 0 0 -20px;font-size:15px}
+  body.landscape-ui .actions{right:10px;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));gap:6px}
+  body.landscape-ui .actBtn{min-height:38px;min-width:56px;font-size:10.5px;border-radius:12px;padding:5px 8px}
+  body.landscape-ui .actBtn .ico{font-size:15px}
+  body.landscape-ui #dressBtn{min-width:66px}
+  body.landscape-ui #jumpBtn{width:48px;height:48px;min-height:48px;min-width:48px}
+  body.landscape-ui #memoryBtn{bottom:calc(100px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));min-height:38px;font-size:12px;padding:7px 16px}
+  body.landscape-ui #contextBtn{bottom:calc(56px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));min-height:36px;font-size:12px;padding:6px 16px}
+  body.landscape-ui #chatBubbles{bottom:calc(112px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:min(48vw,340px)}
+  body.landscape-ui .bubble{font-size:11.5px;padding:6px 11px;border-radius:13px;line-height:1.3}
+  body.landscape-ui #reactPop{width:min(300px,46vw)}
+  body.landscape-ui #chatPop,body.landscape-ui #menuPop{width:min(300px,46vw)}
+  body.landscape-ui #questionCard,body.landscape-ui #celebrateCard{width:min(460px,92vw)}
+  body.landscape-ui #memoryTitle{font-size:22px;margin:9px 0 2px}
+  body.landscape-ui #memoryText{font-size:13.5px;line-height:1.5}
+  body.landscape-ui #rotateFrom{font-size:13px}
+  body.landscape-ui #rotateMsg{font-size:13.5px}
+  body.landscape-ui #builderSheet h1{font-size:38px}
+  body.landscape-ui #builderSheet .lede{font-size:14px;line-height:1.45}
+  body.landscape-ui .heroFrame{width:min(400px,100%);padding:9px 9px 20px}
+  body.landscape-ui #builderSheet .honest{font-size:12px;line-height:1.45}
   body.landscape-ui #reactPop{bottom:calc(140px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));max-height:calc(100dvh - 160px)}
   body.landscape-ui #chatPop,body.landscape-ui #menuPop{top:calc(54px + env(safe-area-inset-top,0px));max-height:calc(100dvh - 66px);overflow-y:auto;scrollbar-width:none}
   body.landscape-ui .reactGrid button{min-height:52px;font-size:11.5px}
@@ -414,13 +426,25 @@ body.landscape-ui #shareLinkText{font-size:11px}
   body.landscape-ui .sheet{max-height:calc(100dvh - 16px);padding:18px 20px 16px}
   body.landscape-ui #studioWrap .sheet{max-height:calc(100dvh - 16px);width:min(460px,62vw)}
   body.landscape-ui #builderSheet{padding:22px 18px 32px}
-  body.landscape-ui .heroFrame img{height:min(260px,52dvh)}
+  body.landscape-ui .heroFrame img{height:min(170px,44dvh)}
 /* portrait phones: keep the top row from crowding */
 @media (orientation:portrait) and (max-width:480px){
-  .plate{max-width:37vw}
-  .iconBtn{width:39px;height:39px}
-  .iconBtn svg{width:19px;height:19px}
+  .plate{max-width:37vw;padding:6px 10px}
+  #hudNames{font-size:15px}
+  #presence{font-size:9.5px}
+  .iconBtn{width:37px;height:37px}
+  .iconBtn svg{width:18px;height:18px}
   .topBtns{gap:4px}
+  #toast{top:calc(104px + env(safe-area-inset-top,0px));font-size:12.5px;max-width:88vw}
+  #chatBubbles{bottom:calc(168px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:min(80vw,340px)}
+  .bubble{font-size:12.5px;padding:7px 12px;border-radius:14px}
+  #joyBase{width:104px;height:104px}
+  .actBtn{min-height:46px;min-width:62px;font-size:11.5px}
+  #jumpBtn{width:56px;height:56px;min-height:56px;min-width:56px}
+  #builderSheet h1{font-size:42px}
+  #builderSheet .lede{font-size:14.5px;line-height:1.5}
+  .heroFrame img{height:min(220px,52vw)}
+  #builderSheet .honest{font-size:12px;line-height:1.5}
 }
 
 </style>
@@ -649,7 +673,7 @@ Pretty please, with rose petals on top 🌹</textarea>
   <div class="topBar">
     <div class="plate">
       <div id="hudNames">Alex ❤ Sofia</div>
-      <div id="presence"><span class="dot"></span><span id="presenceText">2 here · together in the museum</span></div>
+      <div id="presence"><span class="dot"></span><span id="presenceText">2 here · together</span></div>
     </div>
     <div class="topBtns">
       <button class="iconBtn" id="viewBtn" type="button" aria-label="Change camera view" title="Camera view"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3.2"/></svg></button>
@@ -662,7 +686,7 @@ Pretty please, with rose petals on top 🌹</textarea>
   </div>
   <div id="heartCount">❤ 0 / 8 hearts</div>
   <button type="button" id="backToBuilderHud">← Back to builder</button>
-  <div id="objective">Walk together · open the sealed love letter by the centrepiece · sit before the grand screen</div>
+  <div id="objective">Open the sealed letter 💌 · sit before the grand screen</div>
   <div id="chatBubbles"></div>
   <button id="memoryBtn" type="button">View this memory</button>
   <button id="contextBtn" type="button">Inspect</button>
@@ -1320,15 +1344,16 @@ function makeFrame(x,y,z,ry,w,h,artIdx,featured){
   var outer=box(w+0.46,h+0.46,0.18,M.black,0,0,-0.06,g);
   box(w+0.34,h+0.34,0.2,M.trim,0,0,-0.045,g);
   box(w+0.18,h+0.18,0.2,M.white,0,0,-0.03,g);
-  var m=new THREE.MeshStandardMaterial({map:artTextures[artIdx%artTextures.length],roughness:0.5});
+  /* backlit gallery picture: unlit material keeps photos bright and
+     readable on a phone screen instead of dimmed by scene lighting */
+  var m=new THREE.MeshBasicMaterial({map:artTextures[artIdx%artTextures.length]});
   var pic=new THREE.Mesh(new THREE.PlaneGeometry(w,h),m);pic.position.z=0.08;g.add(pic);
-  var glass=new THREE.Mesh(new THREE.PlaneGeometry(w,h),M.glass);glass.position.z=0.13;g.add(glass);
   var bar=cyl(0.055,0.055,w*0.72,M.trim,0,h/2+0.44,0.36,g);bar.rotation.z=Math.PI/2;
   [-w*0.3,w*0.3].forEach(function(ax){var arm=cyl(0.03,0.03,0.4,M.trim,ax,h/2+0.36,0.18,g);arm.rotation.x=Math.PI/2.4;});
   var lampGlow=new THREE.Mesh(new THREE.PlaneGeometry(w*0.68,0.09),new THREE.MeshBasicMaterial({color:0xffe3b3}));
   lampGlow.position.set(0,h/2+0.38,0.36);g.add(lampGlow);
   var cone=new THREE.Mesh(new THREE.ConeGeometry(w*0.6,h*0.92,24,1,true),
-    new THREE.MeshBasicMaterial({color:0xffd9a8,transparent:true,opacity:0.085,depthWrite:false,side:THREE.DoubleSide}));
+    new THREE.MeshBasicMaterial({color:0xffd9a8,transparent:true,opacity:0.04,depthWrite:false,side:THREE.DoubleSide}));
   cone.position.set(0,h*0.02,0.55);cone.rotation.x=0.2;cone.renderOrder=5;g.add(cone);
   var fr={group:g,mat:m,artIdx:artIdx,x:x,z:z,w:w,h:h,featured:!!featured,photoIdx:-1,cone:cone};
   frames.push(fr);return fr;
@@ -1336,10 +1361,10 @@ function makeFrame(x,y,z,ry,w,h,artIdx,featured){
 /* slot 0 = centrepiece on black wall, slot 1 = companion piece */
 makeFrame(-10.1,4.75,ARCH_Z+0.36,0,5.2,3.9,0,true);
 makeFrame(10.1,4.75,ARCH_Z+0.36,0,5.2,3.9,5,true);
-[19,14.5,10,5.5,1,-3.5,-8].forEach(function(z,i){makeFrame(-W+0.3,4.0,z,Math.PI/2,2.45,3.1,i+1);});
-[19,14.5,10,5.5,1,-3.5,-8].forEach(function(z,i){makeFrame(W-0.3,4.0,z,-Math.PI/2,2.45,3.1,i+4);});
-[-20.5,-16].forEach(function(z,i){makeFrame(-W+0.3,4.0,z,Math.PI/2,2.45,3.1,i+2);makeFrame(W-0.3,4.0,z,-Math.PI/2,2.45,3.1,i+6);});
-[-10.5,-3.6,3.6,10.5].forEach(function(x,i){makeFrame(x,3.9,D-0.3,Math.PI,2.45,3.1,i+3);});
+[19,14.5,10,5.5,1,-3.5,-8].forEach(function(z,i){makeFrame(-W+0.3,3.95,z,Math.PI/2,2.7,3.4,i+1);});
+[19,14.5,10,5.5,1,-3.5,-8].forEach(function(z,i){makeFrame(W-0.3,3.95,z,-Math.PI/2,2.7,3.4,i+4);});
+[-20.5,-16].forEach(function(z,i){makeFrame(-W+0.3,3.95,z,Math.PI/2,2.7,3.4,i+2);makeFrame(W-0.3,3.95,z,-Math.PI/2,2.7,3.4,i+6);});
+[-10.5,-3.6,3.6,10.5].forEach(function(x,i){makeFrame(x,3.9,D-0.3,Math.PI,2.7,3.4,i+3);});
 /* freestanding partition walls, quiet gallery style */
 [[-11.6,6,Math.PI/2],[11.6,-6,-Math.PI/2]].forEach(function(pw,pi){
   var wallMesh=box(0.35,5.8,8.4,phys(0xfdf8f4,0.6,0.15),pw[0],2.9,pw[1]);
@@ -1347,7 +1372,7 @@ makeFrame(10.1,4.75,ARCH_Z+0.36,0,5.2,3.9,5,true);
   box(0.5,0.18,8.6,M.black,pw[0],5.9,pw[1]);
   box(0.5,0.22,8.6,M.trim,pw[0],0.11,pw[1]);
   [-2.6,0,2.6].forEach(function(off,i){
-    makeFrame(pw[0]+(pw[0]<0?0.3:-0.3),3.55,pw[1]+off,pw[2],1.85,2.45,pi*3+i+2);
+    makeFrame(pw[0]+(pw[0]<0?0.3:-0.3),3.55,pw[1]+off,pw[2],2.0,2.6,pi*3+i+2);
     colliders.push({x:pw[0],z:pw[1]+off,r:1.15});
   });
 });
@@ -1377,9 +1402,11 @@ function applyPhotos(){
       fr.photoIdx=idx;
       (function(fr,url){
         loadPhotoImage(url).then(function(img){
-          if(gen!==applyPhotosGen||!img)return; /* a newer set of photos won */
+          if(gen!==applyPhotosGen)return; /* a newer set of photos won */
+          if(!img){fr.mat.map=artTextures[fr.artIdx%artTextures.length];fr.mat.needsUpdate=true;return;}
           var tex=new THREE.Texture(img);
-          tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;
+          tex.colorSpace=THREE.SRGBColorSpace;
+          tex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
           var fa=fr.w/fr.h,ia=img.width/img.height;
           if(ia>fa){tex.repeat.set(fa/ia,1);tex.offset.set((1-fa/ia)/2,0);}
           else{tex.repeat.set(1,ia/fa);tex.offset.set(0,(1-ia/fa)/2);}
@@ -2427,9 +2454,9 @@ var floatHearts=[];
 for(var fh=0;fh<28;fh++){
   var hm=new THREE.Mesh(heartGeoSmall,new THREE.MeshStandardMaterial({
     color:[0xff5c85,0xff8fab,0xe63960,0xffb3c8][fh%4],roughness:0.35,metalness:0.08,
-    emissive:0xc21847,emissiveIntensity:0.3,transparent:true,opacity:0.94}));
+    emissive:0xc21847,emissiveIntensity:0.22,transparent:true,opacity:0.82}));
   hm.position.set((Math.random()-0.5)*30,1+Math.random()*6.2,(Math.random()-0.5)*48);
-  hm.scale.setScalar(0.55+Math.random()*0.9);
+  hm.scale.setScalar(0.34+Math.random()*0.45);hm.visible=fh<16;
   hm.userData={ph:Math.random()*9,sp:0.5+Math.random()*0.9,baseY:hm.position.y};
   scene.add(hm);floatHearts.push(hm);
 }
@@ -2439,15 +2466,16 @@ for(var pt=0;pt<64;pt++){
   var pm=new THREE.Mesh(petalGeo,new THREE.MeshStandardMaterial({color:pt%3?0xffb3c8:0xff8fab,roughness:0.7,side:THREE.DoubleSide,transparent:true,opacity:0.92}));
   pm.position.set((Math.random()-0.5)*31,Math.random()*8.5,(Math.random()-0.5)*49);
   pm.rotation.set(Math.random()*3,Math.random()*3,Math.random()*3);
+  pm.visible=pt<30;
   pm.userData={ph:Math.random()*9,fall:0.3+Math.random()*0.42,sway:0.5+Math.random()};
   scene.add(pm);petals.push(pm);
 }
 var sparkles;
 (function(){
-  var N=200,pos=new Float32Array(N*3);
+  var N=110,pos=new Float32Array(N*3);
   for(var i=0;i<N;i++){pos[i*3]=(Math.random()-0.5)*32;pos[i*3+1]=0.4+Math.random()*7.8;pos[i*3+2]=(Math.random()-0.5)*50;}
   var geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
-  sparkles=new THREE.Points(geo,new THREE.PointsMaterial({size:0.3,map:window.__glowTex,transparent:true,depthWrite:false,opacity:0.8,color:0xffd9e4}));
+  sparkles=new THREE.Points(geo,new THREE.PointsMaterial({size:0.15,map:window.__glowTex,transparent:true,depthWrite:false,opacity:0.5,color:0xffd9e4}));
   scene.add(sparkles);
 })();
 var collectibles=[];
@@ -2455,7 +2483,7 @@ var collectibles=[];
   var h=new THREE.Mesh(heartGeoBig,new THREE.MeshStandardMaterial({color:0xff2e63,roughness:0.25,metalness:0.1,emissive:0xd90452,emissiveIntensity:0.9}));
   h.position.set(p[0],1.7,p[1]);scene.add(h);
   var spr=new THREE.Sprite(new THREE.SpriteMaterial({map:window.__glowTex,transparent:true,opacity:0.75,depthWrite:false,color:0xff8fab}));
-  spr.scale.set(2.6,2.6,1);spr.position.set(p[0],1.7,p[1]);scene.add(spr);
+  spr.scale.set(1.7,1.7,1);spr.position.set(p[0],1.7,p[1]);scene.add(spr);
   var halo=new THREE.Mesh(new THREE.TorusGeometry(0.85,0.035,8,36),M.trim);
   halo.rotation.x=Math.PI/2;halo.position.set(p[0],0.12,p[1]);scene.add(halo);
   collectibles.push({mesh:h,halo:halo,spr:spr,x:p[0],z:p[1],taken:false,ph:i*1.3});
@@ -2507,9 +2535,9 @@ function domBurst(x,y,n,big){
     var s=document.createElement('div');s.className='burstHeart';
     s.textContent=glyphs[i%glyphs.length];
     s.style.left=x+'px';s.style.top=y+'px';
-    s.style.fontSize=((big?22:15)+Math.random()*(big?26:16))+'px';
+    s.style.fontSize=((big?14:10)+Math.random()*(big?14:9))+'px';
     $('appWrap').appendChild(s);
-    var ang=Math.random()*Math.PI*2,dist=70+Math.random()*(big?240:150);
+    var ang=Math.random()*Math.PI*2,dist=46+Math.random()*(big?150:95);
     s.animate([
       {transform:'translate(-50%,-50%) scale(0.4)',opacity:1},
       {transform:'translate('+(Math.cos(ang)*dist-20)+'px,'+(Math.sin(ang)*dist-130)+'px) scale(1.15) rotate('+(Math.random()*140-70)+'deg)',opacity:0}
@@ -2523,9 +2551,9 @@ function domRain(n){
       var s=document.createElement('div');s.className='falling';
       s.textContent=glyphs[i%glyphs.length];
       s.style.left=(Math.random()*98)+'%';
-      s.style.fontSize=(16+Math.random()*26)+'px';
+      s.style.fontSize=(11+Math.random()*11)+'px';s.style.opacity='0.9';
       $('appWrap').appendChild(s);
-      var drift=(Math.random()-0.5)*180;
+      var drift=(Math.random()-0.5)*110;
       s.animate([
         {transform:'translateY(0) rotate(0deg)',opacity:1},
         {transform:'translate('+drift+'px,'+(viewH()+90)+'px) rotate('+(Math.random()*540-270)+'deg)',opacity:0.85}
@@ -2542,8 +2570,8 @@ function chatBubble(who,text){
   b.querySelector('b').textContent=name+':';
   b.querySelector('span').textContent=text;
   wrap.appendChild(b);
-  while(wrap.children.length>3)wrap.removeChild(wrap.firstChild);
-  setTimeout(function(){if(b.parentNode)b.remove();},5200);
+  while(wrap.children.length>2)wrap.removeChild(wrap.firstChild);
+  setTimeout(function(){if(b.parentNode)b.remove();},4200);
 }
 
 /* ================= builder ================= */
@@ -3437,12 +3465,13 @@ function enterMuseum(){
   setOutfitStyle(cfg.startOutfit);
   player.group.position.set(0.42,0,17.6);partner.group.position.set(-0.42,0,17.6);
   player.heading=Math.PI;partner.heading=Math.PI;player.vy=0;
-  cam.yaw=0;cam.pitch=0.32;cam.dist=8.6;
-  startMusic();chime();domRain(26);
+  cam.yaw=0;cam.pitch=0.27;cam.dist=7.8;
+  startMusic();chime();domRain(8);
   drawScreen('idle');
   if(filmTex&&state.music)filmVideo.play().catch(function(){});
-  toast('Welcome, '+cfg.nameB+' ❤ A sealed love letter waits by the centrepiece 💌',4400);
-  chatBubble('partner','You made all this… for me? 🥹');
+  /* one short welcome line only — the dedication lives on its plaque,
+     the letter in its envelope; no wall of text over the museum */
+  toast('Welcome, '+cfg.nameB+' ❤',3000);
 }
 $('toStudioBtn').addEventListener('click',showStudio);
 /* Studio navigation — plain labels, always visible in the sticky footer:
@@ -3450,7 +3479,7 @@ $('toStudioBtn').addEventListener('click',showStudio);
 $('backToBuilderBtn').addEventListener('click',function(){
   readBuilder();applyCfgToScene();
   if(studioReturn==='museum'){resumeMuseum();toast('Back in your museum ❤',2200);}
-  else{showBuilder();toast('Back to builder — your setup is saved exactly as you left it ❤',3200);}
+  else{showBuilder();toast('Back to builder — setup saved ❤',2800);}
 });
 $('doneStudioBtn').addEventListener('click',function(){
   if(!$('studioName').value.trim()){toast('Please add your name first ❤',2600);$('studioName').focus();return;}
@@ -3461,7 +3490,7 @@ $('doneStudioBtn').addEventListener('click',function(){
     return;
   }
   showBuilder();
-  toast('Done ✓ Characters & outfit saved — now create your private gift link 💌',4200);
+  toast('Done ✓ Now create your private gift link 💌',3800);
   var btn=$('createLinkBtn');
   setTimeout(function(){
     btn.scrollIntoView({behavior:'smooth',block:'center'});
@@ -3471,7 +3500,7 @@ $('doneStudioBtn').addEventListener('click',function(){
 $('backToBuilderHud').addEventListener('click',function(){
   if(state.recipient)return; /* recipients stay inside the museum */
   showBuilder();
-  toast('Back to builder — names, photos, film, song & characters are all still here ❤',3800);
+  toast('Back to builder — everything is still here ❤',3200);
 });
 function showSplash(){
   readBuilder();applyCfgToScene();
@@ -3480,7 +3509,7 @@ function showSplash(){
   $('splashImg').src=photos.length?photos[0].url:artCanvases[0].toDataURL();
   $('splashTitle').textContent='For '+cfg.nameB+', with love';
   $('splashFrom').textContent='From '+cfg.nameA+' · to '+cfg.nameB+' · a museum made of us';
-  $('splash').classList.add('on');domRain(18);
+  $('splash').classList.add('on');domRain(8);
 }
 $('enterBtn').addEventListener('click',showSplash);
 $('splashStartBtn').addEventListener('click',function(){$('splash').classList.remove('on');enterMuseum();});
@@ -3605,7 +3634,7 @@ $('menuQuality').addEventListener('click',function(){
 });
 $('menuHelp').addEventListener('click',function(){
   closePops();
-  toast('Joystick / WASD to walk · drag to look · pinch to zoom. Sit on the bench before the grand screen for the big question 💍',5200);
+  toast('Joystick to walk · drag to look · pinch to zoom 💍',4200);
 });
 $('menuRestart').addEventListener('click',function(){
   closePops();state.hearts=0;state.autoAsked=false;
@@ -3618,8 +3647,8 @@ function applyQuality(level){
   renderer.setPixelRatio(level===2?maxPR:level===1?Math.min(maxPR,1.3):1);
   renderer.shadowMap.enabled=level>0;
   sun.castShadow=level>0;
-  petals.forEach(function(p,i){p.visible=level===2||(level===1&&i<55)||i<26;});
-  floatHearts.forEach(function(h,i){h.visible=level>0||i<22;});
+  petals.forEach(function(p,i){p.visible=level===2?i<30:(level===1?i<20:i<10);});
+  floatHearts.forEach(function(h,i){h.visible=level>0?i<16:i<8;});
   frames.forEach(function(fr){fr.cone.visible=level>0;});
   scene.traverse(function(o){if(o.material)o.material.needsUpdate=true;});
 }
@@ -4626,7 +4655,7 @@ function animate(){
     if(fpsTimer>2.4){
       var avg=fpsN/Math.max(fpsAcc,0.001);
       if(avg<27&&state.qLevel>0){applyQuality(state.qLevel-1);
-        if(state.entered&&!state.suggestedLow){state.suggestedLow=true;toast('✨ Graphics eased for a smoother walk — change it in Settings',3200);}}
+        if(state.entered&&!state.suggestedLow){state.suggestedLow=true;toast('✨ Graphics eased for a smoother walk',3000);}}
       else if(avg>55&&state.qLevel<2)applyQuality(state.qLevel+1);
       fpsAcc=0;fpsN=0;fpsTimer=0;
     }
@@ -4933,10 +4962,9 @@ function startGiftMuseum(){
   $('builderWrap').classList.add('hidden');
   enterMuseum();
   if(state.creatorTest)
-    toast('Testing your gift link ✓ Your photos are on every frame — tap ← Back to builder any time',6500);
+    toast('Testing your gift link ✓ Photos on every frame',3600);
   else
-    toast(cfg.nameB+', '+cfg.nameA+' made this museum for you ❤ “'+cfg.dedication+'”',6500);
-  domRain(30);
+    toast(cfg.nameB+', '+cfg.nameA+' made this for you ❤',3400);
 }
 function hideVeil(){
   $('loadingVeil').classList.add('gone');
