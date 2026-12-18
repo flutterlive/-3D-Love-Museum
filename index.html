@@ -301,7 +301,7 @@ details[open]>summary .chev{transform:rotate(180deg)}
     <p class="lede">Design a walkable 3D love museum for two — your photos on gold frames, your film on the grand screen, your song in the air, and one unforgettable question.</p>
     <figure class="heroFrame"><img id="heroImg" alt="A framed painting of a couple in the museum"><figcaption id="heroCap">the two of us, framed forever</figcaption></figure>
     <div class="steps"><span class="on">1 · Make it yours</span><span>2 · Characters</span><span>3 · Walk in</span></div>
-    <p class="honest">This version plays on this one device: you walk together with a companion partner character. Anyone can build a museum here and create a private gift link to send. Film and song stay on this device; up to 3 small photos can travel inside the link.</p>
+    <p class="honest">This version plays on this one device: you walk together with a companion partner character. Anyone can build a museum here, set up both characters, then create one private gift link — whoever taps it walks straight into the museum you made. Film and song stay on this device; up to 6 small photos can travel inside the link.</p>
 
     <details open>
       <summary><span class="num">1</span>Names &amp; dedication<span class="chev">▾</span></summary>
@@ -310,6 +310,12 @@ details[open]>summary .chev{transform:rotate(180deg)}
           <div class="field"><label for="nameA">Your first name</label><input type="text" id="nameA" maxlength="18" placeholder="e.g. Alex" autocomplete="off"></div>
           <div class="heartMid">❤</div>
           <div class="field"><label for="nameB">Their first name</label><input type="text" id="nameB" maxlength="18" placeholder="e.g. Sofia" autocomplete="off"></div>
+        </div>
+        <div class="field"><label for="username">Choose your username *</label>
+          <input type="text" id="username" maxlength="30" placeholder="e.g. ali-and-sara" autocomplete="off" autocapitalize="none" spellcheck="false">
+          <p class="hint" id="usernamePreview" style="font-size:12.5px;color:#a9822f;margin:7px 3px 0;line-height:1.55;word-break:break-all">Your private link will look like:<br><b>https://3dlovemuseum.vercel.app/g/your-username-x7k2p9</b></p>
+          <p class="hint" id="usernameError" style="font-size:12.5px;color:#b31245;margin:4px 3px 0;line-height:1.5;display:none"></p>
+          <p class="hint" style="font-size:12px;color:#a98a95;margin:4px 3px 0;line-height:1.5">Lowercase letters, numbers and hyphens only. This username goes in your gift link — pick your own, every creator's link is different.</p>
         </div>
         <div class="field"><label for="dedTop">Small line above the dedication</label>
           <input type="text" id="dedTop" maxlength="48" value="A permanent collection" autocomplete="off"></div>
@@ -331,7 +337,7 @@ details[open]>summary .chev{transform:rotate(180deg)}
     <details open>
       <summary><span class="num">2</span>Your photo collection<span class="chev">▾</span></summary>
       <div class="secBody">
-        <button type="button" class="uploadBtn" id="photoBtn">🖼 Add your photos<small>Up to 24 · the first photo becomes the centrepiece · stays on this device</small></button>
+        <button type="button" class="uploadBtn" id="photoBtn">🖼 Add your photos<small>Up to 24 · the first photo becomes the centrepiece · up to 6 small copies travel in the gift link</small></button>
         <input id="photoInput" type="file" accept="image/*" multiple hidden>
         <div id="thumbs"></div>
         <p class="hint" id="photoHint" style="font-size:12px;color:#a98a95;margin:8px 3px 0;line-height:1.5">No photos yet? The museum hangs its own romantic paintings — add yours any time, even inside.</p>
@@ -418,9 +424,9 @@ Pretty please, with rose petals on top 🌹</textarea>
       </div>
     </details>
 
-    <button type="button" class="primaryBtn" id="createLinkBtn" style="background:linear-gradient(135deg,#571f36,#24121d);border:1px solid rgba(201,162,75,.85)">💌 Create private gift link</button>
-    <p class="controlsHint">Encode your names, dedication, love letter, question, character looks &amp; starting outfit into a private link anyone can open — copy it and send it to them however you like.</p>
     <button type="button" class="primaryBtn" id="toStudioBtn">Choose your characters →</button>
+    <button type="button" class="primaryBtn" id="createLinkBtn" style="background:linear-gradient(135deg,#571f36,#24121d);border:1px solid rgba(201,162,75,.85)">💌 Create private gift link</button>
+    <p class="controlsHint">First add your details, photos &amp; letter, then set up both characters — after that, create the link. It packs everything into one tappable link: whoever opens it walks straight into the museum you decorated. You can also create it in the character studio, or inside the museum.</p>
     <button type="button" class="demoBtn" id="demoBtn">▶ Free demo — walk a sample museum</button>
     <p class="controlsHint">📱 Joystick to walk · drag to look · pinch to zoom<br>⌨ WASD / arrows · Space jump · T dress up · H hug · K kiss · L slow dance · P propose · E open the letter</p>
     <p class="controlsHint" style="margin-top:6px">Realistic 3D people: Microsoft Rocketbox avatar library (MIT licence)</p>
@@ -473,6 +479,8 @@ Pretty please, with rose petals on top 🌹</textarea>
       <input type="text" id="studioName" maxlength="18" placeholder="Your name" autocomplete="off"></div>
     <button type="button" class="ghostBtn" id="resetLookBtn">↺ Reset look</button>
     <p class="dragHint">↔ Drag the museum facade behind this panel to turn your character</p>
+    <button type="button" class="primaryBtn" id="createLinkBtn2" style="background:linear-gradient(135deg,#571f36,#24121d);border:1px solid rgba(201,162,75,.85)">💌 Create private gift link</button>
+    <p class="dragHint" style="text-align:center;margin:8px 6px 0">Your details, photos, sealed letter, question &amp; both characters — packed into one link. Send it to them; one tap and they walk into this exact museum.</p>
     <button type="button" class="primaryBtn" id="enterBtn">Enter the Museum ❤</button>
     <button type="button" class="ghostBtn" id="backToBuilderBtn">← Back to the builder</button>
   </div>
@@ -553,6 +561,7 @@ Pretty please, with rose petals on top 🌹</textarea>
 <div class="popover" id="menuPop">
   <h3>Museum menu</h3>
   <div class="menuList">
+    <button type="button" id="menuGiftLink">💌 Create private gift link<small>One tappable link to this exact museum — send it to them</small></button>
     <button type="button" id="menuEdit">✎ Edit the museum<small>Names, dedication, photos, film, song &amp; question</small></button>
     <button type="button" id="menuStudio">👥 Character studio<small>Looks, outfits, height &amp; more</small></button>
     <button type="button" id="menuLetter">💌 Open the love letter<small>The sealed envelope by the centrepiece</small></button>
@@ -646,27 +655,16 @@ Pretty please, with rose petals on top 🌹</textarea>
     <h3 class="serif" style="font-size:32px;color:#571f36;margin:4px 0">Your private gift link</h3>
     <p id="shareWho" style="color:#7a5566;font-size:14.5px;line-height:1.55;margin:6px 4px"></p>
     <div id="giftCard" style="margin:12px auto;width:196px;height:196px;background:#fff;border:2px solid #e8cf9a;border-radius:22px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden"></div>
-    <p style="font-size:12px;color:#a9822f;font-weight:700;letter-spacing:.14em;margin:2px 0 10px">❤ COPY · SEND · WALK IN ❤</p>
+    <p style="font-size:12px;color:#a9822f;font-weight:700;letter-spacing:.14em;margin:2px 0 10px">❤ COPY · SEND · THEY TAP · THEY WALK IN ❤</p>
     <textarea id="shareLinkText" readonly rows="3" style="width:100%;font-size:12px;border:1.5px solid #ecd3dc;border-radius:12px;padding:10px;background:#fdf6f8;color:#571f36;word-break:break-all;resize:none"></textarea>
     <p id="sharePhotoNote" style="font-size:12.5px;color:#a98a95;line-height:1.55;margin:10px 2px"></p>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:6px">
-      <button type="button" class="closeBtn" id="copyLinkBtn">Copy gift code</button>
-      <button type="button" class="closeBtn" id="waShareBtn" style="background:linear-gradient(135deg,#571f36,#24121d)">Copy message</button>
+      <button type="button" class="closeBtn" id="copyLinkBtn">Copy link</button>
+      <button type="button" class="closeBtn" id="waShareBtn" style="background:linear-gradient(135deg,#1fa855,#128c4a)">Send on WhatsApp</button>
       <button type="button" class="closeBtn" id="nativeShareBtn" style="background:#571f36">Share…</button>
-      <button type="button" class="closeBtn" id="shareCloseBtn" style="background:#f3e2e8;color:#7c2444">Done</button>
+      <a class="closeBtn" id="testLinkBtn" href="#" target="_blank" rel="noopener" style="background:#f3e2e8;color:#7c2444;text-decoration:none;display:flex;align-items:center;justify-content:center">Open my link ↗</a>
+      <button type="button" class="closeBtn" id="shareCloseBtn" style="background:#f3e2e8;color:#7c2444;grid-column:1/-1">Done</button>
     </div>
-  </div>
-</div>
-<!-- recipient welcome -->
-<div class="overlay" id="welcomeOverlay" style="background:radial-gradient(ellipse at 50% 38%,rgba(140,43,78,.35),rgba(24,10,18,.72))">
-  <div class="modalCard" style="width:min(460px,100%);background:rgba(255,251,248,.97)">
-    <div class="eyebrow">A private gift · just for you</div>
-    <div class="bigRing" style="margin-top:8px">💍</div>
-    <h2 class="serif" id="welcomeTitle" style="font-size:clamp(36px,9vw,50px);color:#571f36;margin:4px 0;line-height:1.05"></h2>
-    <p id="welcomeText" class="serif" style="font-style:italic;font-size:21px;line-height:1.5;color:#7a4459;margin:10px 6px"></p>
-    <p style="font-size:13.5px;color:#a98a95;margin:8px 6px 2px;line-height:1.55">💌 A sealed love letter waits for you on a pedestal by the centrepiece.</p>
-    <button type="button" class="primaryBtn" id="welcomeEnterBtn">Choose your character &amp; walk in ❤</button>
-    <button type="button" class="ghostBtn" id="makeOwnBtn">Make your own museum for someone</button>
   </div>
 </div>
 
@@ -690,7 +688,7 @@ var cfg={
   yesText:'Yes! ❤',noText:'No',
   noLines:['Are you sure? My heart just skipped a beat…','Really sure? Look how the ring sparkles ✨','Think of all our museum memories…','I will hold your hand forever, promise','Pretty please, with rose petals on top 🌹'],
   afterYes:'I knew you would say yes. Forever starts now.',
-  letterTitle:'',letterBody:'',letterSign:'',startOutfit:'simple'
+  letterTitle:'',letterBody:'',letterSign:'',startOutfit:'simple',username:''
 };
 var looks={
   player:{gender:'man',height:1,skin:'#e8b088',hairStyle:'natural',hair:'#2e1a10',top:'#1a2f5e',accent:'#8e1739',shoes:'#171016'},
@@ -2266,6 +2264,7 @@ function chatBubble(who,text){
 /* ================= builder ================= */
 function readBuilder(){
   cfg.nameA=$('nameA').value.trim()||'Alex';
+  cfg.username=($('username')?$('username').value.trim().toLowerCase():'');
   cfg.nameB=$('nameB').value.trim()||'Sofia';
   cfg.dedTop=$('dedTop').value.trim()||'A permanent collection';
   cfg.dedication=$('dedication').value.trim()||cfg.dedication;
@@ -2282,6 +2281,7 @@ function readBuilder(){
 }
 function writeBuilder(){
   $('nameA').value=cfg.nameA;$('nameB').value=cfg.nameB;$('dedTop').value=cfg.dedTop;
+  if($('username'))$('username').value=cfg.username||'';
   $('dedication').value=cfg.dedication;$('dedSign').value=cfg.dedSign;
   $('lineBefore').value=cfg.lineBefore;$('questionTextInput').value=cfg.question;
   $('yesText').value=cfg.yesText;$('noText').value=cfg.noText;
@@ -2650,7 +2650,14 @@ $('studioName').addEventListener('input',function(){
   if(editingWho==='player')$('nameA').value=this.value;else $('nameB').value=this.value;
   applyCfgToScene();
 });
-/* ================= private gift link (hash-encoded) ================= */
+/* ================= private gift link =================
+   One tappable link per creator, e.g.
+   https://3dlovemuseum.vercel.app/g/ali-and-sara-x7k2p9#gift=<encoded museum>
+   The pretty /g/<names>-<code> path names the couple; everything they made
+   (names, dedication, letter, question, both character looks, outfit and
+   as many small photos as fit) travels encoded after #gift=. Whoever taps
+   it skips the builder and walks straight into that exact museum.
+   A vercel.json rewrite serves index.html for /g/* paths. */
 function b64urlEncode(str){
   var bytes=new TextEncoder().encode(str),bin='';
   bytes.forEach(function(b){bin+=String.fromCharCode(b);});
@@ -2665,96 +2672,224 @@ function b64urlDecode(s){
 }
 function giftPayload(extraPhotos){
   readBuilder();
-  return {v:1,cfg:cfg,looks:looks,photos:extraPhotos||[]};
+  if(state.outfitStyle)cfg.startOutfit=normalizeOutfitStyle(state.outfitStyle);
+  return {v:2,cfg:cfg,looks:looks,photos:extraPhotos||[]};
 }
-function compressPhoto(url){
+function slugName(name,fallback){
+  var t=String(name||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,20).replace(/-+$/,'');
+  return t||fallback;
+}
+function giftShortCode(code){
+  var h1=5381,h2=52711,i,c;
+  for(i=0;i<code.length;i++){c=code.charCodeAt(i);h1=((h1*33)^c)>>>0;h2=((h2*31)+c)>>>0;}
+  var abc='abcdefghijklmnopqrstuvwxyz0123456789',out='',h=(h1^h2)>>>0;
+  for(i=0;i<6;i++){out+=abc[h%36];h=(Math.floor(h/36)+(h1>>>(i*3)))>>>0;}
+  return out;
+}
+function giftOrigin(){
+  var host=(window.location.hostname||'').toLowerCase();
+  var internal=!host||host==='localhost'||host==='127.0.0.1'||
+    host==='muse.ai'||host.slice(-8)==='.muse.ai'||host.indexOf('muse')!==-1&&host.indexOf('vercel')===-1;
+  if(!internal&&/^https?:$/.test(window.location.protocol))return window.location.origin;
+  return 'https://3dlovemuseum.vercel.app';
+}
+function chosenUsername(){
+  var u=String(cfg.username||'').trim().toLowerCase();
+  if(/^[a-z0-9][a-z0-9-]*[a-z0-9]$/.test(u)&&u.indexOf('--')===-1)return u;
+  return slugName(cfg.nameA,'you')+'-and-'+slugName(cfg.nameB,'love');
+}
+function buildGiftLink(code){
+  return giftOrigin()+'/g/'+chosenUsername()+'-'+giftShortCode(code)+'#gift='+code;
+}
+function usernameErrorText(){
+  var u=$('username')?$('username').value.trim().toLowerCase():'';
+  if(!u)return 'Choose a username first — it goes in your gift link.';
+  if(u.length<3)return 'Username needs at least 3 characters.';
+  if(!/^[a-z0-9-]+$/.test(u))return 'Only lowercase letters, numbers and hyphens.';
+  if(u.charAt(0)==='-'||u.charAt(u.length-1)==='-'||u.indexOf('--')!==-1)
+    return 'Hyphens go between letters, not at the start, end, or doubled.';
+  return '';
+}
+function updateUsernamePreview(){
+  var input=$('username');if(!input)return;
+  var u=input.value.trim().toLowerCase();
+  var err=usernameErrorText();
+  var errEl=$('usernameError');
+  if(errEl){errEl.textContent=u?err:'';errEl.style.display=(u&&err)?'block':'none';}
+  var preview=$('usernamePreview');
+  if(preview)preview.innerHTML='Your private link will look like:<br><b>'+
+    giftOrigin()+'/g/'+(u&&!err?u:'your-username')+'-x7k2p9</b>'+
+    '<br><span style="color:#a98a95">The final short code is added when you create the link.</span>';
+}
+(function(){
+  var input=$('username');if(!input)return;
+  input.addEventListener('input',function(){
+    input.dataset.touched='1';
+    var clean=input.value.toLowerCase().replace(/\s+/g,'-').replace(/[^a-z0-9-]/g,'');
+    if(clean!==input.value)input.value=clean;
+    updateUsernamePreview();
+  });
+  ['nameA','nameB'].forEach(function(id){
+    $(id).addEventListener('input',function(){
+      if(input.dataset.touched)return;
+      var a=slugName($('nameA').value,''),b=slugName($('nameB').value,'');
+      input.value=(a&&b)?(a+'-and-'+b).slice(0,30).replace(/-+$/,''):'';
+      updateUsernamePreview();
+    });
+  });
+})();
+function compressPhoto(url,maxDim,quality){
   return new Promise(function(resolve){
     var img=new Image();
     img.onload=function(){
-      var scale=Math.min(1,340/Math.max(img.width,img.height));
+      var scale=Math.min(1,maxDim/Math.max(img.width,img.height));
       var c=document.createElement('canvas');
       c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));
       c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-      resolve(c.toDataURL('image/jpeg',0.55));
+      var out='';
+      try{out=c.toDataURL('image/webp',quality);}catch(e){out='';}
+      if(out.indexOf('data:image/webp')!==0)out=c.toDataURL('image/jpeg',quality);
+      resolve(out);
     };
     img.onerror=function(){resolve(null);};
     img.src=url;
   });
 }
-var shareBtn=$('createLinkBtn');
 var shareOverlay=$('shareOverlay');
-var currentGiftCode='';
-shareBtn.addEventListener('click',function(){
-  shareBtn.textContent='💌 Creating your link…';shareBtn.disabled=true;
-  var jobs=photos.slice(0,3).map(function(p){return compressPhoto(p.url);});
-  Promise.all(jobs).then(function(small){
-    small=small.filter(Boolean);
-    var included=[],code='';
-    for(var n=small.length;n>=0;n--){
-      code=b64urlEncode(JSON.stringify(giftPayload(small.slice(0,n))));
-      if(code.length<=7500){included=small.slice(0,n);break;}
-    }
+var currentGiftCode='',currentGiftLink='';
+var GIFT_LINK_BUDGET=16000; /* whole encoded payload; safe to paste/send in chat apps */
+function createGiftLink(btn){
+  if(!$('nameA').value.trim()||!$('nameB').value.trim()){
+    toast('Add both names first ❤ — they go in your gift link',3000);
+    if(state.screen==='builder')($('nameA').value.trim()?$('nameB'):$('nameA')).focus();
+    return;
+  }
+  var uErr=usernameErrorText();
+  if(uErr){
+    toast(uErr+' ❤',3200);
+    if(state.screen!=='builder')showBuilder();
+    var uInput=$('username');if(uInput){uInput.focus();uInput.scrollIntoView({behavior:'smooth',block:'center'});}
+    return;
+  }
+  var label=btn?btn.textContent:'';
+  if(btn){btn.textContent='💌 Creating your link…';btn.disabled=true;}
+  closePops();
+  var total=photos.length;
+  /* Prefer more of their photos on the walls; shrink copies until they fit. */
+  var plans=[[6,260,0.5],[6,220,0.45],[6,190,0.42],[4,260,0.5],[4,220,0.45],
+             [3,300,0.55],[3,240,0.48],[2,320,0.55],[1,340,0.6],[0,0,0]];
+  var cache={};
+  function smallPhotos(count,dim,q){
+    var jobs=[];
+    for(var i=0;i<count;i++)(function(i){
+      var key=i+'|'+dim+'|'+q;
+      if(!cache[key])cache[key]=compressPhoto(photos[i].url,dim,q);
+      jobs.push(cache[key]);
+    })(i);
+    return Promise.all(jobs).then(function(list){return list.filter(Boolean);});
+  }
+  function tryPlan(idx){
+    if(idx>=plans.length)return Promise.resolve({included:[],code:b64urlEncode(JSON.stringify(giftPayload([])))});
+    var count=Math.min(plans[idx][0],total);
+    if(count===0&&total>0&&idx<plans.length-1)return tryPlan(idx+1);
+    return smallPhotos(count,plans[idx][1],plans[idx][2]).then(function(small){
+      var code=b64urlEncode(JSON.stringify(giftPayload(small)));
+      if(code.length<=GIFT_LINK_BUDGET||idx===plans.length-1)return {included:small,code:code};
+      return tryPlan(idx+1);
+    });
+  }
+  tryPlan(0).then(function(res){
+    var included=res.included,code=res.code;
     currentGiftCode='#gift='+code;
-    $('shareLinkText').value=currentGiftCode;
-    $('shareWho').textContent='Send this private link to '+cfg.nameB+'. It opens straight into a welcome screen with their name — no builder, just your museum, your sealed love letter and your question.';
-    $('sharePhotoNote').textContent=photos.length===0
-      ?'The link carries your names, dedication, love letter, question, character looks and starting outfit. Add photos in the builder and up to 3 small ones can travel inside the link too.'
-      :included.length
-        ?included.length+' of your photo'+(included.length>1?'s':'')+' travelled inside the link (small copies). '+(photos.length>included.length?'The rest stay on this device in this version — the recipient still sees beautiful romantic frames.':'')
-        :'Your photos stay on this device in this version (a link cannot carry full photos without a server). The link carries names, dedication, question, looks and starting outfit — the recipient sees beautiful romantic frames.';
+    currentGiftLink=buildGiftLink(code);
+    $('shareLinkText').value=currentGiftLink;
+    $('testLinkBtn').href=currentGiftLink;
+    $('shareWho').textContent='Send this link to '+cfg.nameB+'. One tap and they skip the builder and walk straight into the museum you made — your names, photos, sealed love letter, question and both characters, exactly as you set them up.';
+    var notes=[];
+    if(total===0)notes.push('No photos yet — add some in the builder and up to 6 small copies can travel inside the link.');
+    else if(included.length)notes.push(included.length+' of your '+total+' photo'+(total>1?'s':'')+' travelled inside the link (small copies on the gallery walls).'+(total>included.length?' The other '+(total-included.length)+' could not fit in a link, so they stay on this device.':''));
+    else notes.push('Your photos could not fit inside a link, so they stay on this device — the recipient still sees beautiful romantic frames.');
+    if(filmURL||songURL)notes.push('Your film and song cannot fit in a link either; they play on this device only.');
+    $('sharePhotoNote').textContent=notes.join(' ');
     var giftEl=$('giftCard');giftEl.innerHTML='';
     var giftInner=document.createElement('div');
     giftInner.style.cssText='text-align:center;padding:14px';
     var giftHeart=document.createElement('div');
-    giftHeart.style.cssText='font-size:58px;line-height:1';giftHeart.textContent='\u2764\uFE0F';
+    giftHeart.style.cssText='font-size:58px;line-height:1';giftHeart.textContent='❤️';
     var giftNames=document.createElement('div');
     giftNames.className='serif';
     giftNames.style.cssText='font-size:25px;color:#571f36;margin-top:8px';
-    giftNames.textContent=cfg.nameA+' \u2764 '+cfg.nameB;
+    giftNames.textContent=cfg.nameA+' ❤ '+cfg.nameB;
     var giftHint=document.createElement('div');
-    giftHint.style.cssText='font-size:12px;color:#a98a95;margin-top:5px;line-height:1.5';
-    giftHint.textContent='Copy the gift code below and send it to '+cfg.nameB;
+    giftHint.style.cssText='font-size:12px;color:#a98a95;margin-top:5px;line-height:1.5;word-break:break-all';
+    giftHint.textContent='/g/'+chosenUsername()+'-'+giftShortCode(code);
     giftInner.appendChild(giftHeart);giftInner.appendChild(giftNames);giftInner.appendChild(giftHint);
     giftEl.appendChild(giftInner);
     shareOverlay.classList.add('on');
     domRain(22);
-    shareBtn.textContent='💌 Create private gift link';shareBtn.disabled=false;
+    if(btn){btn.textContent=label;btn.disabled=false;}
+  }).catch(function(){
+    if(btn){btn.textContent=label;btn.disabled=false;}
+    toast('Could not create the link — please try again',3000);
+  });
+}
+['createLinkBtn','createLinkBtn2'].forEach(function(id){
+  var b=$(id);if(b)b.addEventListener('click',function(){createGiftLink(b);});
+});
+var menuGiftBtn=$('menuGiftLink');
+if(menuGiftBtn)menuGiftBtn.addEventListener('click',function(){createGiftLink(menuGiftBtn);});
+$('shareCloseBtn').addEventListener('click',function(){shareOverlay.classList.remove('on');});
+function copyText(text,done){
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(text).then(done).catch(function(){fallbackCopy(text);done();});
+  else{fallbackCopy(text);done();}
+}
+function fallbackCopy(text){
+  var ta=$('shareLinkText'),old=ta.value;ta.value=text;
+  ta.select();ta.setSelectionRange(0,ta.value.length);
+  try{document.execCommand('copy');}catch(e){}
+  ta.value=old;
+}
+$('copyLinkBtn').addEventListener('click',function(){
+  var btn=this;
+  copyText(currentGiftLink,function(){
+    btn.textContent='Link copied ❤';
+    setTimeout(function(){btn.textContent='Copy link';},1800);
   });
 });
-$('shareCloseBtn').addEventListener('click',function(){shareOverlay.classList.remove('on');});
-$('copyLinkBtn').addEventListener('click',function(){
-  var ta=$('shareLinkText');ta.select();ta.setSelectionRange(0,ta.value.length);
-  var done=function(){$('copyLinkBtn').textContent='Copied ❤';setTimeout(function(){$('copyLinkBtn').textContent='Copy gift code';},1800);};
-  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(ta.value).then(done).catch(function(){document.execCommand('copy');done();});
-  else{document.execCommand('copy');done();}
-});
 function shareMessage(){
-  return '💌 I made you a private 3D love museum, '+cfg.nameB+'. Open the museum page and add this gift code to the end of its address, then walk in with me: '+currentGiftCode;
+  return '💌 I made you a private 3D love museum, '+cfg.nameB+'. Tap this link and walk in with me ❤\n'+currentGiftLink;
 }
 $('waShareBtn').addEventListener('click',function(){
-  var msg=shareMessage(),btn=this;
-  var done=function(){btn.textContent='Message copied ❤';setTimeout(function(){btn.textContent='Copy message';},1900);};
-  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(msg).then(done).catch(done);
-  else{var ta=$('shareLinkText');ta.value=msg;ta.select();try{document.execCommand('copy');}catch(e){}done();}
+  window.open('https://wa.me/?text='+encodeURIComponent(shareMessage()),'_blank');
 });
 $('nativeShareBtn').addEventListener('click',function(){
-  if(navigator.share)navigator.share({title:'The Museum of Us',text:shareMessage()}).catch(function(){});
+  if(navigator.share)navigator.share({
+    title:'The Museum of Us',
+    text:'💌 I made you a private 3D love museum, '+cfg.nameB+'. Tap the link and walk in with me ❤',
+    url:currentGiftLink
+  }).catch(function(){});
   else $('copyLinkBtn').click();
 });
 
-var welcomeOverlay=$('welcomeOverlay');
-$('welcomeEnterBtn').addEventListener('click',function(){
-  welcomeOverlay.classList.remove('on');
-  showStudio();
-});
-$('makeOwnBtn').addEventListener('click',function(){
-  welcomeOverlay.classList.remove('on');
-  state.recipient=false;
-  showBuilder();
-});
 function parseGiftHash(){
-  var m=(window.location.hash||'').match(/#gift=([A-Za-z0-9\-_]+)/);
-  if(!m)return false;
+  var m=(window.location.hash||'').match(/gift=([A-Za-z0-9\-_]+)/)||
+        (window.location.search||'').match(/[?&]gift=([A-Za-z0-9\-_]+)/);
+  if(!m){
+    /* /g/ali-and-sara-x7k2p9 with the encoded part lost: at least keep their names. */
+    var pm=(window.location.pathname||'').match(/\/g\/([a-z0-9-]+)-[a-z0-9]{4,8}\/?$/i);
+    if(pm){
+      cfg.username=pm[1].toLowerCase();
+      var nm=pm[1].match(/^([a-z0-9-]+)-and-([a-z0-9-]+)$/i);
+      if(nm){
+        var pretty=function(t){return t.split('-').map(function(w){
+          return w?w.charAt(0).toUpperCase()+w.slice(1):w;}).join(' ');};
+        cfg.nameA=pretty(nm[1]);cfg.nameB=pretty(nm[2]);
+      }
+    }
+    return false;
+  }
   try{
     var data=JSON.parse(b64urlDecode(m[1]));
     if(!data||!data.cfg)return false;
@@ -2775,6 +2910,11 @@ function parseGiftHash(){
     return true;
   }catch(e){return false;}
 }
+/* Tapping a gift link while already on the page only changes the hash —
+   reload so the new museum loads instead of the old one. */
+window.addEventListener('hashchange',function(){
+  if(/gift=[A-Za-z0-9\-_]+/.test(window.location.hash||''))window.location.reload();
+});
 
 /* ================= screen flow ================= */
 function showBuilder(){
@@ -4248,7 +4388,8 @@ function step(dt,t){
 var hadGift=parseGiftHash();
 state.outfitStyle=normalizeOutfitStyle(cfg.startOutfit);
 applyLook(player,looks.player);applyLook(partner,looks.partner);
-writeBuilder();applyCfgToScene();renderThumbs();applyPhotos();syncStudio();syncOutfitUI();
+writeBuilder();applyCfgToScene();renderThumbs();applyPhotos();syncStudio();syncOutfitUI();updateUsernamePreview();
+if(hadGift){$('builderWrap').classList.add('hidden');$('studioWrap').classList.add('hidden');}
 drawSign();drawPlaque();drawScreen('idle');
 $('heroImg').src=artCanvases[0].toDataURL();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){drawSign();drawPlaque();drawScreen('idle');});
@@ -4267,14 +4408,16 @@ animate();
 function hideVeil(){
   $('loadingVeil').classList.add('gone');
   if(hadGift){
-    state.screen='welcome';
+    /* Gift link: skip the builder — the museum starts directly. */
     $('builderWrap').classList.add('hidden');
-    $('welcomeTitle').textContent=cfg.nameB+', this museum is yours';
-    $('welcomeText').textContent='“'+cfg.dedication+'” — '+cfg.nameA+' made it for you. Walk in together…';
-    welcomeOverlay.classList.add('on');
+    enterMuseum();
+    toast(cfg.nameB+', '+cfg.nameA+' made this museum for you ❤ “'+cfg.dedication+'”',6500);
     domRain(30);
   }
 }
+document.addEventListener('pointerdown',function(){
+  if(state.entered&&state.music){startMusic();if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();}
+},{passive:true});
 setTimeout(function(){
   Promise.race([modelsReadyPromise,new Promise(function(r){setTimeout(r,6000);})]).then(hideVeil);
 },1750);
