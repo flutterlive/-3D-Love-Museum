@@ -608,7 +608,7 @@ Pretty please, with rose petals on top 🌹</textarea>
     <button type="button" class="primaryBtn" id="createLinkBtn" style="background:linear-gradient(135deg,#571f36,#24121d);border:1px solid rgba(201,162,75,.85)">💌 Create private gift link</button>
     <p class="controlsHint">First add your details, photos &amp; letter, then tap <b>Choose your characters</b>, set them up and tap <b>Done ✓</b> — then create the link. Your photos hang on every frame inside it, and on a phone it opens in fullscreen landscape, ready to play. You can also create it in the character studio, or inside the museum, and <b>← Back to builder</b> always keeps your whole setup.</p>
     <button type="button" class="demoBtn" id="demoBtn">▶ Free demo — walk a sample museum</button>
-    <p class="controlsHint">📱 Joystick to walk · drag to look · pinch to zoom<br>⌨ WASD / arrows · Space jump · T dress up · H hug · K kiss · L slow dance · P propose · E open the letter</p>
+    <p class="controlsHint">📱 Joystick to walk · drag to look · pinch to zoom<br>⌨ WASD / arrows · Space jump · T dress up · H hug · L slow dance · P propose · E open the letter</p>
     <p class="controlsHint" style="margin-top:6px">Realistic 3D people: Microsoft Rocketbox avatar library (MIT licence)</p>
   </div>
 </div>
@@ -712,13 +712,11 @@ Pretty please, with rose petals on top 🌹</textarea>
     <button type="button" data-act="dressup" id="reactDressBtn" class="dressAction" aria-pressed="false"><span class="ico">✨</span><span class="dressLabel">Dress Up</span></button>
     <button type="button" data-act="flower"><span class="ico">🌹</span>Flower proposal</button>
     <button type="button" data-act="hug"><span class="ico">🤗</span>Full hug</button>
-    <button type="button" data-act="kiss"><span class="ico">💋</span>Kiss</button>
     <button type="button" data-act="handkiss"><span class="ico">💐</span>Hand kiss</button>
     <button type="button" data-act="slowdance"><span class="ico">💃</span>Slow dance</button>
     <button type="button" data-act="propose"><span class="ico">💍</span>Propose</button>
     <button type="button" data-act="arminarm" id="armBtn"><span class="ico">💑</span>Arm in arm</button>
     <button type="button" data-act="hands" id="handsBtn"><span class="ico">🤝</span>Hold hands</button>
-    <button type="button" data-act="carry" id="carryBtn"><span class="ico">💞</span>Carry</button>
     <button type="button" data-act="heartpose"><span class="ico">🫶</span>Heart pose</button>
     <button type="button" data-act="selfie"><span class="ico">🤳</span>Selfie</button>
     <button type="button" data-act="bow"><span class="ico">🎩</span>Bow &amp; curtsy</button>
@@ -2782,7 +2780,7 @@ function openLoveLetter(fromCelebrate){
   if(state.entered){
     if(state.act)cancelAction();
     state.sitting=false;state.cuddle=false;state.emote=null;
-    if(state.carrying){state.carrying=false;$('carryBtn').classList.remove('active');}
+    state.carrying=false;
     state.mode='letter';
     if(!fromCelebrate){
       /* stand together before the pedestal, looking at the envelope */
@@ -3804,7 +3802,7 @@ window.addEventListener('keydown',function(e){
   var k=e.key.toLowerCase();
   if(e.key===' '){e.preventDefault();doJump();}
   if(k==='t')toggleDressUp();
-  if(k==='h')doHug();if(k==='k')doKiss();if(k==='c')toggleCarry();if(k==='l')startAction('slowdance');
+  if(k==='h')doHug();if(k==='l')startAction('slowdance');
   if(k==='f'){state.sitting?standUp():doSit();}
   if(k==='g')doEmote('dance');
   if(k==='v')toggleFirstPerson();
@@ -3972,17 +3970,7 @@ function toggleHands(){
   toast(state.holdHands?'Hand in hand, always 🤝❤':'Walking side by side 💕');
   if(state.holdHands)domBurst(viewW()/2,viewH()*0.62,10);
 }
-function doKiss(){startAction('kiss');}
 function doHug(){startAction('hug');}
-function toggleCarry(){
-  if(state.mode==='hug'||busy()||state.act)return;
-  state.sitting=false;
-  state.carrying=!state.carrying;
-  $('carryBtn').classList.toggle('active',state.carrying);
-  if(state.carrying){state.mode='carry';toast('Carrying you like the treasure you are 💞');chime();domBurst(viewW()/2,viewH()*0.6,16);}
-  else{state.mode='walk';toast('Gently back on your feet 🌸');}
-  closePops();
-}
 function giveFlower(){startAction('flower');}
 function doEmote(name){
   if(busy()||state.carrying)return;
@@ -4160,9 +4148,7 @@ document.querySelectorAll('#reactPop [data-act]').forEach(function(btn){
     if(act==='dressup'){toggleDressUp();closePops();}
     else if(act==='letter')openLoveLetter(false);
     else if(act==='hands'){toggleHands();closePops();}
-    else if(act==='kiss')doKiss();
     else if(act==='hug')doHug();
-    else if(act==='carry')toggleCarry();
     else if(act==='flower')giveFlower();
     else if(act==='propose')doPropose();
     else if(act==='arminarm')toggleArm();
@@ -4237,7 +4223,7 @@ $('memoryClose').addEventListener('click',function(){$('memoryModal').classList.
 
 /* ================= the question ================= */
 function goToStage(){
-  state.sitting=false;state.carrying=false;$('carryBtn').classList.remove('active');
+  state.sitting=false;state.carrying=false;
   player.group.position.set(-0.85,0.34,-20.4);player.heading=Math.PI/2;
   partner.group.position.set(0.85,0.34,-20.4);partner.heading=-Math.PI/2;
   player.group.rotation.set(0,Math.PI/2,0);partner.group.rotation.set(0,-Math.PI/2,0);
@@ -5040,7 +5026,7 @@ function step(dt,t){
       partner.heading=angLerp(partner.heading,player.heading+Math.PI,1-Math.pow(0.001,dt));
       partner.group.rotation.set(0,partner.heading,0);
       player.poseMode='hug';partner.poseMode='hug';
-      if(state.mode==='hug'&&state.hugT>3.4){state.mode='walk';toast('That kiss belongs in a frame 💋');}
+      if(state.mode==='hug'&&state.hugT>3.4){state.mode='walk';toast('That hug belongs in a frame 🤗');}
       if(state.mode==='celebrate'&&Math.random()<dt*2.2)domBurst(viewW()*(0.35+Math.random()*0.3),viewH()*0.55,8);
     }
     else if(state.carrying){
