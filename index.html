@@ -578,7 +578,7 @@ body.landscape-ui #shareLinkText{font-size:11px}
     <details open>
       <summary><span class="num">2</span>Your photo collection<span class="chev">▾</span></summary>
       <div class="secBody">
-        <button type="button" class="uploadBtn" id="photoBtn">🖼 Add your photos<small>Up to 24 · first photo = centrepiece · up to 8 are saved with your short gift link and repeat on every frame</small></button>
+        <button type="button" class="uploadBtn" id="photoBtn">🖼 Add your photos<small>Up to 24 · first photo = centrepiece · up to 24 are saved with your short gift link and repeat on every frame</small></button>
         <input id="photoInput" type="file" accept="image/*,.heic,.heif" multiple hidden>
         <div id="thumbs"></div>
         <p class="hint" id="photoHint" style="font-size:12px;color:#a98a95;margin:8px 3px 0;line-height:1.5">No photos yet? The museum hangs its own romantic paintings — add yours any time, even inside.</p>
@@ -3030,8 +3030,8 @@ function renderThumbs(){
     d.appendChild(btns);wrap.appendChild(d);
   });
   $('photoBtn').innerHTML=photos.length
-    ?'🖼 '+photos.length+' photo'+(photos.length>1?'s':'')+' hanging on every frame — tap to add more<small>First photo = centrepiece · use ← → to reorder · up to 8 are saved with your short gift link</small>'
-    :'🖼 Add your photos<small>Up to 24 · first photo = centrepiece · up to 8 are saved with your short gift link and repeat on every frame</small>';
+    ?'🖼 '+photos.length+' photo'+(photos.length>1?'s':'')+' hanging on every frame — tap to add more<small>First photo = centrepiece · use ← → to reorder · up to 24 are saved with your short gift link</small>'
+    :'🖼 Add your photos<small>Up to 24 · first photo = centrepiece · up to 24 are saved with your short gift link and repeat on every frame</small>';
   $('photoHint').textContent=photos.length
     ?'Your photos hang on every frame in the museum — if you chose fewer photos than frames, they repeat around the gallery so no frame is empty. The first photo is the centrepiece.'
     :'No photos yet? Add yours and they will hang on every frame — in your museum and in the gift your short link opens.';
