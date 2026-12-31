@@ -1127,10 +1127,16 @@ var camera=new THREE.PerspectiveCamera(52,1,0.1,180);
    innerHeight x innerWidth (browser chrome, safe areas). Sizing
    from innerWidth/innerHeight stretched the canvas CSS box away
    from its drawing buffer, blurring everything on the phone. */
+var lastRW=0,lastRH=0;
 function resize(){
   var wrap=$('appWrap');
   var w=(wrap&&wrap.clientWidth)||viewW(),h=(wrap&&wrap.clientHeight)||viewH();
   if(!w||!h)return;
+  /* Mobile browser chrome showing/hiding fires resize constantly;
+     every setSize clears the canvas = black flash while walking.
+     Only resize on a real size change. */
+  if(Math.abs(w-lastRW)<3&&Math.abs(h-lastRH)<3)return;
+  lastRW=w;lastRH=h;
   renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();
 }
 window.addEventListener('resize',resize);
@@ -6166,7 +6172,7 @@ function animate(){
       var avg=fpsN/Math.max(fpsAcc,0.001);
       if(avg<30&&state.qLevel>0){applyQuality(state.qLevel-1);
         if(!state.suggestedLow){state.suggestedLow=true;toast('✨ Graphics eased for a smoother walk',3000);}}
-      else if(avg>48&&state.qLevel<2)applyQuality(state.qLevel+1);
+      /* never step back up: up/down oscillation flashes black */
       fpsAcc=0;fpsN=0;fpsTimer=0;
     }
   }else{fpsAcc=0;fpsN=0;fpsTimer=0;}
