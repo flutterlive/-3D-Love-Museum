@@ -4,22 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="color-scheme" content="light">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23c21847' d='M50 88C20 62 8 44 8 28 8 14 18 6 30 6c8 0 16 5 20 12 4-7 12-12 20-12 12 0 22 8 22 22 0 16-12 34-42 60z'/%3E%3C/svg%3E">
-<title>3D Love Museum — Romantic Gift for Couples | 100% Free</title>
-<meta name="description" content="Create a private 3D love museum with your photos, names, love letter and song, then share one gift link. #aiwebsites #rehmantools">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="3D Love Museum">
-<meta property="og:title" content="3D Love Museum — Romantic Gift for Couples | 100% Free">
-<meta property="og:description" content="Create a private 3D love museum with your photos, names, love letter and song, then share one gift link. #aiwebsites #rehmantools">
-<meta property="og:url" content="https://3dlovemuseum.vercel.app/">
-<meta property="og:image" content="https://3dlovemuseum.vercel.app/og-image.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A couple holding hands in a golden 3D love museum gallery">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="3D Love Museum — Romantic Gift for Couples | 100% Free">
-<meta name="twitter:description" content="Create a private 3D love museum with your photos, names, love letter and song, then share one gift link. #aiwebsites #rehmantools">
-<meta name="twitter:image" content="https://3dlovemuseum.vercel.app/og-image.jpg">
+<link rel="icon" href="data:,">
+<title>The Museum of Us — 3D Love Museum</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden}
@@ -468,32 +454,47 @@ body.landscape-ui #shareLinkText{font-size:11px}
   #builderSheet .honest{font-size:12px;line-height:1.5}
 }
 
-</style>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "3D Love Museum \u2014 Romantic Gift for Couples | 100% Free",
-  "url": "https://3dlovemuseum.vercel.app/",
-  "description": "Create a private 3D love museum with your photos, names, love letter and song, then share one gift link.",
-  "applicationCategory": "EntertainmentApplication",
-  "operatingSystem": "Web",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "author": {
-    "@type": "Person",
-    "name": "Rehman Flutter",
-    "url": "https://rehmanfluttertools.vercel.app/"
-  }
-}
-</script>
 
-<meta name="keywords" content="3D love museum, virtual museum, romantic gift, virtual gift for girlfriend, virtual gift for boyfriend, digital Valentine gift, anniversary gift, personalized photo gift, love letter, aiwebsites, rehmantools">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://3dlovemuseum.vercel.app/">
+/* ===== professional top app bar + info pages (homepage/builder only) ===== */
+#topBar{position:fixed;top:0;left:0;right:0;z-index:45;display:none;align-items:center;gap:14px;padding:10px 18px;background:rgba(255,251,248,.97);border-bottom:1px solid rgba(201,162,75,.65);box-shadow:0 8px 30px rgba(20,4,14,.28)}
+#topBar.show{display:flex}
+#topBar .brand{display:flex;align-items:center;gap:10px;flex:0 0 auto;text-decoration:none;color:#451a2e}
+#topBar .brand svg{width:36px;height:36px;flex:0 0 36px}
+#topBar .brand b{font-family:Georgia,'Times New Roman',serif;font-size:19px;line-height:1;white-space:nowrap}
+#topBar .brand small{display:block;font-family:system-ui,sans-serif;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:#a9822f;margin-top:3px}
+#topBar nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#topBar nav::-webkit-scrollbar{display:none}
+#topBar nav button{flex:0 0 auto;padding:8px 11px;border-radius:999px;font-size:13.5px;font-weight:700;color:#571f36;white-space:nowrap}
+#topBar nav button:hover{background:#f7e9ee}
+#builderWrap{padding-top:78px}
+#builderSheet{max-height:calc(100dvh - 92px)}
+.infoModal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(24,10,18,.62)}
+.infoModal.open{display:flex}
+.infoCard{width:min(680px,100%);max-height:calc(100dvh - 32px);overflow-y:auto;background:#fffbf8;border:1px solid rgba(201,162,75,.65);border-radius:22px;padding:28px 26px 24px;box-shadow:0 30px 80px rgba(20,4,14,.5);color:#4a2b3a}
+.infoCard h2{font-family:Georgia,'Times New Roman',serif;color:#451a2e;font-size:30px;margin:0 36px 10px 0}
+.infoCard h3{color:#571f36;margin:18px 0 6px;font-size:16px}
+.infoCard p,.infoCard li{font-size:14.5px;line-height:1.65;color:#6d4a5a}
+.infoCard ul{padding-left:20px}
+.infoCard a{color:#c21847;font-weight:700}
+.infoClose{position:sticky;float:right;top:0;width:36px;height:36px;border-radius:50%;background:#f7e9ee;color:#571f36;font-size:18px;font-weight:700}
+.siteFooter{margin-top:22px;padding:20px 6px 6px;border-top:1px solid #efdde3;text-align:center}
+.siteFooter .flogo{display:flex;align-items:center;justify-content:center;gap:8px;color:#451a2e;font-family:Georgia,serif;font-weight:700;font-size:17px}
+.siteFooter .flogo svg{width:28px;height:28px}
+.siteFooter nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 6px;margin:12px 0}
+.siteFooter nav button{padding:6px 10px;border-radius:999px;font-size:13px;font-weight:700;color:#571f36}
+.siteFooter nav button:hover{background:#f7e9ee}
+.siteFooter p{font-size:12.5px;line-height:1.6;color:#8a6a76;margin:6px 0}
+@media (max-width:640px){
+  #topBar{padding:8px 10px;gap:8px}
+  #topBar .brand b{font-size:16px}
+  #topBar .brand small{display:none}
+  #topBar .brand svg{width:30px;height:30px;flex-basis:30px}
+  #topBar nav button{padding:7px 9px;font-size:12.5px}
+  #builderWrap{padding-top:66px}
+  #builderSheet{max-height:calc(100dvh - 76px)}
+  .infoCard{padding:22px 18px}
+}
+</style>
 </head>
 <body>
 <div id="appWrap">
@@ -505,6 +506,19 @@ body.landscape-ui #shareLinkText{font-size:11px}
 <div id="loadBarWrap"><div id="loadBar"></div></div><div id="loadPct">0%</div>
 <div id="loadHint">Joystick / WASD to walk · drag to look around · pinch to zoom<br>Sit on the bench before the grand screen for the big moment</div>
 <div id="devCredit">Developed by <b>rehmanflutter</b></div></div>
+
+
+<!-- ===== TOP APP BAR (homepage / builder only) ===== -->
+<header id="topBar">
+  <a class="brand" href="./" aria-label="3D Love Museum home"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 42 15H6Z" fill="#c9a24b"/><rect x="9" y="18" width="4" height="16" rx="1" fill="#571f36"/><rect x="22" y="18" width="4" height="16" rx="1" fill="#571f36"/><rect x="35" y="18" width="4" height="16" rx="1" fill="#571f36"/><rect x="6" y="36" width="36" height="4" rx="1" fill="#c9a24b"/><path d="M24 32c-4.5-3.2-7-5.6-7-8.4 0-2 1.5-3.6 3.5-3.6 1.4 0 2.8.8 3.5 2 .7-1.2 2.1-2 3.5-2 2 0 3.5 1.6 3.5 3.6 0 2.8-2.5 5.2-7 8.4Z" fill="#c21847"/></svg><span><b>3D Love Museum</b><small>The Museum of Us</small></span></a>
+  <nav aria-label="Site"><button type="button" data-info="home">Home</button><button type="button" data-info="how">How it works</button><button type="button" data-info="faq">FAQ</button><button type="button" data-info="privacy">Privacy</button><button type="button" data-info="terms">Terms</button><button type="button" data-info="about">About</button><button type="button" data-info="contact">Contact</button></nav>
+</header>
+<div class="infoModal" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+  <div class="infoCard">
+    <button type="button" class="infoClose" id="infoClose" aria-label="Close">×</button>
+    <div id="infoBody"></div>
+  </div>
+</div>
 
 <!-- ============ STEP 1 · BUILDER ============ -->
 <div class="sheetWrap" id="builderWrap">
@@ -647,31 +661,15 @@ Pretty please, with rose petals on top 🌹</textarea>
     <p style="text-align:center;margin:4px 0 0"><button type="button" id="deleteGiftLink">🗑 Delete my gift</button></p>
     <p class="controlsHint">📱 Joystick to walk · drag to look · pinch to zoom<br>⌨ WASD / arrows · Space jump · T dress up · H hug · L slow dance · P propose · E open the letter</p>
     <p class="controlsHint" style="margin-top:6px">Realistic 3D people: Microsoft Rocketbox avatar library (MIT licence)</p>
-<!-- rf-social:start -->
-<section class="rf-social" id="contact" aria-label="Rehman Flutter social links">
-<style>
-.rf-social{box-sizing:border-box;max-width:1100px;margin:24px auto;padding:28px 16px;text-align:center;font-family:inherit}
-.rf-social *{box-sizing:border-box}
-.rf-social-title{margin:0 0 18px;font-size:clamp(20px,3vw,28px);line-height:1.25;font-weight:600}
-.rf-social-title strong{font-weight:800}
-.rf-social-links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
-.rf-social-link{display:inline-flex;align-items:center;gap:9px;background:#17172b;color:#fff;font-weight:700;font-size:15px;line-height:1;text-decoration:none;padding:13px 18px;border-radius:999px;max-width:100%}
-.rf-social-link:hover,.rf-social-link:focus-visible{opacity:.88}
-.rf-social-link svg{width:19px;height:19px;flex:0 0 auto}
-.rf-social-arrow{font-weight:800}
-.rf-social-tags{margin:16px 0 0;font-size:13px;opacity:.75}
-@media(max-width:560px){.rf-social-link{font-size:14px;padding:12px 15px}}
-</style>
-<h2 class="rf-social-title">This tool is by <strong>Rehman Flutter</strong></h2>
-<div class="rf-social-links">
-<a class="rf-social-link" href="https://www.instagram.com/rehmanflutter/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="#E4405F" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="#E4405F" stroke="none"/></svg><span>Instagram @rehmanflutter</span><span class="rf-social-arrow" aria-hidden="true">&#8599;</span></a>
-<a class="rf-social-link" href="https://www.linkedin.com/in/rehmanflutter/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#0A66C2" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21H9z"/></svg><span>LinkedIn rehmanflutter</span><span class="rf-social-arrow" aria-hidden="true">&#8599;</span></a>
-<a class="rf-social-link" href="https://rehmanfluttertools.vercel.app/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.6 3.9 5.9 3.9 9.5s-1.3 6.9-3.9 9.5c-2.6-2.6-3.9-5.9-3.9-9.5s1.3-6.9 3.9-9.5Z"/></svg><span>rehmanfluttertools.vercel.app</span><span class="rf-social-arrow" aria-hidden="true">&#8599;</span></a>
-<a class="rf-social-link" href="https://t.me/rehmantools" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#229ED9" aria-hidden="true"><path d="M21.9 4.4 19 19.1c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.5 7c.4-.3-.1-.5-.6-.2L7.6 13.3 3.2 11.9c-1-.3-1-1 .2-1.4l17.3-6.7c.8-.3 1.5.2 1.2.6Z"/></svg><span>Telegram @rehmantools</span><span class="rf-social-arrow" aria-hidden="true">&#8599;</span></a>
-<a class="rf-social-link" href="https://www.tiktok.com/@rehmanflutter" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#25F4EE" aria-hidden="true"><path d="M19.6 6.3a5 5 0 0 1-3.5-4.3V2h-3.4v13.1a2.9 2.9 0 1 1-2-2.7V8.9a6.3 6.3 0 1 0 5.4 6.2V8.6a8.3 8.3 0 0 0 4.7 1.5V6.7c-.4 0-.8-.1-1.2-.4Z"/></svg><span>TikTok @rehmanflutter</span><span class="rf-social-arrow" aria-hidden="true">&#8599;</span></a>
-</div>
-</section>
-<!-- rf-social:end -->
+    <footer class="siteFooter">
+      <div class="flogo"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 42 15H6Z" fill="#c9a24b"/><rect x="9" y="18" width="4" height="16" rx="1" fill="#571f36"/><rect x="22" y="18" width="4" height="16" rx="1" fill="#571f36"/><rect x="35" y="18" width="4" height="16" rx="1" fill="#571f36"/><rect x="6" y="36" width="36" height="4" rx="1" fill="#c9a24b"/><path d="M24 32c-4.5-3.2-7-5.6-7-8.4 0-2 1.5-3.6 3.5-3.6 1.4 0 2.8.8 3.5 2 .7-1.2 2.1-2 3.5-2 2 0 3.5 1.6 3.5 3.6 0 2.8-2.5 5.2-7 8.4Z" fill="#c21847"/></svg><span>3D Love Museum</span></div>
+      <p>Create a private, walkable 3D love museum for someone special — your photos, your song, your letter, one unforgettable question.</p>
+      <nav aria-label="Footer"><button type="button" data-info="home">Home</button><button type="button" data-info="how">How it works</button><button type="button" data-info="faq">FAQ</button><button type="button" data-info="privacy">Privacy</button><button type="button" data-info="terms">Terms</button><button type="button" data-info="about">About</button><button type="button" data-info="contact">Contact</button></nav>
+      <p>Questions? <a href="mailto:rehmanflutter2@gmail.com" style="color:#c21847;font-weight:700">rehmanflutter2@gmail.com</a></p>
+      <p>More free tools: <a href="https://quicksterai.com/" target="_blank" rel="noopener" style="color:#c21847;font-weight:700">QuicksterAI.com</a></p>
+      <p>© 2026 3D Love Museum · Developed by <b>rehmanflutter</b></p>
+    </footer>
+
   </div>
 </div>
 
@@ -679,7 +677,7 @@ Pretty please, with rose petals on top 🌹</textarea>
 <div class="sheetWrap hidden" id="studioWrap">
   <div class="sheet">
     <div class="eyebrow">Character studio</div>
-    <h2 style="font-family:Georgia,'Times New Roman',serif;font-size:clamp(32px,7vw,42px);line-height:.98;margin:8px 0 4px;color:#171114;font-weight:700">Who walks <em style="color:#c21847">in?</em></h2>
+    <h1 style="font-size:clamp(32px,7vw,42px)">Who walks <em>in?</em></h1>
     <div class="steps"><span>1 · Make it yours</span><span class="on">2 · Characters</span><span>3 · Walk in</span></div>
     <div class="whoTabs">
       <button type="button" id="tabPlayer" class="on">You<small id="tabPlayerName">Alex</small></button>
@@ -6517,6 +6515,43 @@ setTimeout(function(){
   ]).then(hideVeil);
 },1750);
 },30);});
+</script>
+
+<script>
+/* Top app bar + info pages: homepage/builder only. Museum/gift view untouched. */
+(function(){
+  var bar=document.getElementById('topBar'), modal=document.getElementById('infoModal'),
+      body=document.getElementById('infoBody'), builder=document.getElementById('builderWrap');
+  var pages={
+    how:{t:'How it works',h:'<ol><li><b>Make it yours.</b> Add both names, your photos, a song and a sealed love letter.</li><li><b>Choose your characters.</b> Set up the couple who will walk inside the museum.</li><li><b>Create the private gift link.</b> You get a short private link plus a secret delete code.</li><li><b>Send the link.</b> It opens straight inside your museum — your photos on every gold frame, your song in the air.</li><li><b>Delete any time.</b> Use your delete code and the gift is removed completely.</li></ol>'},
+    faq:{t:'Frequently asked questions',h:'<h3>Is 3D Love Museum free?</h3><p>Yes. Creating a museum and sharing its private gift link is free.</p><h3>Are my photos private?</h3><p>Your gift is only reachable through its private link. Anyone who has the link can open it, so share it only with the person it is made for.</p><h3>How do I delete my gift?</h3><p>Keep the secret delete code you receive when you create the link. Use “Delete my gift” on the home page with that code and the gift is removed completely, so the link stops working.</p><h3>How does link sharing work?</h3><p>After creating your museum you receive a short private link. Send it on WhatsApp or any messenger — it opens straight inside the museum.</p><h3>Can I add a song?</h3><p>Yes. Pick a song in the builder and it travels with your gift, playing inside the museum.</p><h3>Does it work on a phone?</h3><p>Yes. On a phone the museum opens in fullscreen landscape, ready to walk with the joystick.</p>'},
+    privacy:{t:'Privacy Policy',h:'<p>Last updated: 30 December 2026.</p><h3>What we store</h3><p>When you create a gift, the names, photos, letter, song choice and settings you enter are stored in Google Firebase Firestore so your private gift link can open your museum. The gift also stores its link and delete code so you can remove it.</p><h3>Who can see it</h3><p>Anyone who has your private gift link can open that museum. Do not post the link publicly if you want it to stay private.</p><h3>Deleting your data</h3><p>Use your secret delete code with “Delete my gift” on the home page. Deleting removes the gift completely and the link stops working. Screenshots someone already took cannot be recalled.</p><h3>Cookies and advertising</h3><p>This site may use cookies and similar technologies. In future it may show advertising through Google AdSense; Google and its partners may use cookies to serve and measure ads based on visits to this and other websites. You can manage ad personalisation in Google Ads Settings.</p><h3>Contact</h3><p>For privacy questions, email <a href="mailto:rehmanflutter2@gmail.com">rehmanflutter2@gmail.com</a>.</p>'},
+    terms:{t:'Terms of Service',h:'<p>Last updated: 30 December 2026.</p><ul><li>3D Love Museum lets you create a personal 3D gift museum and share it through a private link, free of charge.</li><li>Only upload photos and text you have the right to use, and do not create gifts that harass, impersonate or harm anyone.</li><li>Keep your delete code safe — it is the way to remove your gift.</li><li>The service is provided as-is; we may update or discontinue features, and we cannot guarantee a gift link will work forever. Keep your own copies of your photos.</li><li>We may remove gifts that break these terms or the law.</li></ul><p>Questions: <a href="mailto:rehmanflutter2@gmail.com">rehmanflutter2@gmail.com</a>.</p>'},
+    about:{t:'About 3D Love Museum',h:'<p>3D Love Museum — The Museum of Us — turns your photos, song and love letter into a walkable 3D museum made for two. Anyone can build one free and send it as a private gift link: gold frames, a sealed letter, a grand screen and one unforgettable question.</p><p>Developed by <b>rehmanflutter</b>.</p>'},
+    contact:{t:'Contact',h:'<p>Questions, feedback or a problem with your gift link? Email us at <a href="mailto:rehmanflutter2@gmail.com">rehmanflutter2@gmail.com</a> and we will get back to you.</p>'}
+  };
+  function syncBar(){
+    var show=builder && !builder.classList.contains('hidden');
+    bar.classList.toggle('show', !!show);
+    if(!show) modal.classList.remove('open');
+  }
+  new MutationObserver(syncBar).observe(builder,{attributes:true,attributeFilter:['class']});
+  syncBar();
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-info]');
+    if(b){
+      var k=b.getAttribute('data-info');
+      if(k==='home'){ modal.classList.remove('open'); var sh=document.getElementById('builderSheet'); if(sh) sh.scrollTop=0; return; }
+      var pg=pages[k]; if(!pg) return;
+      body.innerHTML='<h2 id="infoTitle">'+pg.t+'</h2>'+pg.h;
+      modal.classList.add('open');
+      modal.querySelector('.infoCard').scrollTop=0;
+      return;
+    }
+    if(e.target===modal || e.target.id==='infoClose') modal.classList.remove('open');
+  });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') modal.classList.remove('open'); });
+})();
 </script>
 </body>
 </html>
