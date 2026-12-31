@@ -1110,9 +1110,9 @@ var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,powerPreferen
    whole museum looked blurry on mobile while the laptop was
    perfect. Cap at 2.5, and auto-quality below never drops under
    1.5 — it eases shadows/petals first, sharpness last. */
-var maxPR=Math.min(window.devicePixelRatio||1,2.5);
+var maxPR=Math.min(window.devicePixelRatio||1,2);
 renderer.setPixelRatio(maxPR);
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.03;
 var scene=new THREE.Scene();
@@ -1138,7 +1138,7 @@ resize();
 scene.add(new THREE.HemisphereLight(0xfff1e6,0x6e4a58,0.82));
 var sun=new THREE.DirectionalLight(0xffe8cc,1.02);
 sun.position.set(9,15,10);sun.castShadow=true;
-sun.shadow.mapSize.set(768,768);
+sun.shadow.mapSize.set(512,512);
 sun.shadow.camera.left=-22;sun.shadow.camera.right=22;sun.shadow.camera.top=30;sun.shadow.camera.bottom=-30;sun.shadow.camera.far=60;
 sun.shadow.bias=-0.0004;sun.shadow.radius=4;
 scene.add(sun);
@@ -6155,11 +6155,11 @@ function animate(){
      step-up needed 55fps: sharp on laptop, blurry on phone.
      Now: real frame times, a lower step-down bar, easier step-up,
      and the 1.5 pixel-ratio floor in applyQuality. */
-  if(state.quality==='auto'&&state.entered&&performance.now()-state.enteredAt>5000){
+  if(state.quality==='auto'&&state.entered&&performance.now()-state.enteredAt>2000){
     fpsAcc+=rawDt;fpsN++;fpsTimer+=rawDt;
-    if(fpsTimer>3){
+    if(fpsTimer>2){
       var avg=fpsN/Math.max(fpsAcc,0.001);
-      if(avg<24&&state.qLevel>0){applyQuality(state.qLevel-1);
+      if(avg<30&&state.qLevel>0){applyQuality(state.qLevel-1);
         if(!state.suggestedLow){state.suggestedLow=true;toast('✨ Graphics eased for a smoother walk',3000);}}
       else if(avg>48&&state.qLevel<2)applyQuality(state.qLevel+1);
       fpsAcc=0;fpsN=0;fpsTimer=0;
@@ -6169,7 +6169,7 @@ function animate(){
 function step(dt,t){
   var pp=player.group.position,tp=partner.group.position;
   player.poseMode=null;partner.poseMode=null;
-  var moving=false,speed=state.carrying?2.7:3.6,mag=0;
+  var moving=false,speed=state.carrying?3.2:4.4,mag=0;
 
   if(state.screen==='studio'){
     player.group.rotation.y=studioYaw.player;
@@ -6298,7 +6298,7 @@ function step(dt,t){
         var kf=1-Math.pow(0.0000001,dt);
         tp.x=lerp(tp.x,tx,kf);tp.z=lerp(tp.z,tz,kf);
         partnerMoving=moving||dist>0.035;
-        partnerSpeed=moving?speed*mag:clamp(dist*3,0.8,3.2);
+        partnerSpeed=moving?speed*mag:clamp(dist*3.5,1,4);
         var wantC=dist<0.75?player.heading:Math.atan2(dx,dz);
         partner.heading=angLerp(partner.heading,wantC,1-Math.pow(0.00001,dt));
       }else if(dist>0.14){
@@ -6524,10 +6524,10 @@ document.addEventListener('pointerdown',function(){
 },{passive:true});
 setTimeout(function(){
   Promise.all([
-    Promise.race([modelsReadyPromise,new Promise(function(r){setTimeout(r,1200);})]),
+    Promise.race([modelsReadyPromise,new Promise(function(r){setTimeout(r,700);})]),
     Promise.race([giftLoadPromise,new Promise(function(r){setTimeout(r,1200);})])
   ]).then(hideVeil);
-},1750);
+},900);
 },30);});
 </script>
 
