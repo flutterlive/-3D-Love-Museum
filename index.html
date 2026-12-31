@@ -6510,8 +6510,8 @@ document.addEventListener('pointerdown',function(){
 },{passive:true});
 setTimeout(function(){
   Promise.all([
-    Promise.race([modelsReadyPromise,new Promise(function(r){setTimeout(r,6000);})]),
-    Promise.race([giftLoadPromise,new Promise(function(r){setTimeout(r,14000);})])
+    Promise.race([modelsReadyPromise,new Promise(function(r){setTimeout(r,1200);})]),
+    Promise.race([giftLoadPromise,new Promise(function(r){setTimeout(r,1200);})])
   ]).then(hideVeil);
 },1750);
 },30);});
