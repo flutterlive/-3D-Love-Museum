@@ -3859,7 +3859,7 @@ function saveGiftToFirestore(code,deleteHash,deleteCodeNorm,triesLeft,extra){
     return fsFetch(FS_BASE+'/gifts?documentId='+encodeURIComponent(docId)+
         '&key='+FB_CONFIG.apiKey,{
       method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify(body)
+      body:JSON.stringify({fields:fields})
     },30000);
   }).then(function(r){
     if(r&&r.docId)return r;
