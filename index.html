@@ -1114,6 +1114,9 @@ var maxPR=Math.min(window.devicePixelRatio||1,2);
 renderer.setPixelRatio(maxPR);
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;
 renderer.outputColorSpace=THREE.SRGBColorSpace;
+canvas.addEventListener('webglcontextlost',function(e){e.preventDefault();
+  setTimeout(function(){try{renderer.forceContextRestore();}catch(_){location.reload();}},600);});
+canvas.addEventListener('webglcontextrestored',function(){resize();});
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.03;
 var scene=new THREE.Scene();
 scene.background=new THREE.Color(0x24121d);
@@ -4680,12 +4683,14 @@ function applyQuality(level){
      everything blurry. Shadows/petals/cones ease off first. */
   renderer.setPixelRatio(level===2?maxPR:level===1?Math.min(maxPR,2):Math.min(maxPR,1.5));
   resize(); /* drawing buffer must match the CSS box exactly */
-  renderer.shadowMap.enabled=level>0;
+  /* Never toggle renderer.shadowMap.enabled or flag every material
+     needsUpdate at runtime: that recompiles every shader and shows
+     a black screen (or loses the WebGL context) on phones. Turning
+     the one shadow-casting light off is enough. */
   sun.castShadow=level>0;
   petals.forEach(function(p,i){p.visible=level===2?i<30:(level===1?i<20:i<10);});
   floatHearts.forEach(function(h,i){h.visible=level>0?i<16:i<8;});
   frames.forEach(function(fr){fr.cone.visible=level>0;});
-  scene.traverse(function(o){if(o.material)o.material.needsUpdate=true;});
 }
 
 function toggleFirstPerson(){
