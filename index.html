@@ -3777,7 +3777,7 @@ function giftSongUrl(seg){
    document limit (target ≤880k characters). Centrepiece first at
    the best quality; shrink before dropping. */
 function packGiftForFirestore(){
-  var total=photos.length,want=Math.min(total,8);
+  var total=photos.length,want=Math.min(total,24);
   return packSelectedSong(want?40:60).then(function(song){
     var songSeg=song&&song.seg?song.seg:null;
     var songInfo={status:!songURL?'none':(songSeg?'packed':((song&&song.error)||'unreadable')),
